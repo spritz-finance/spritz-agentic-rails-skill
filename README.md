@@ -12,8 +12,8 @@ The skill teaches agents to:
 - require explicit confirmation at destination, quote, and funding/signing
   boundaries.
 
-This is not a Developer workspace-agent surface. Organization-level Developer
-integrations use separate HMAC/scoped credentials and remain outside this
+This is not a Developer workspace-agent surface. Developer integrations for an
+individual or organization use separate HMAC/scoped credentials and remain outside this
 skill's tool contract.
 
 ## Install
@@ -43,8 +43,8 @@ Then configure the MCP client to launch `spritz auth mcp --access user` as its
 long-lived stdio server. Do not run the broker as a one-time setup step. Do not
 store a key in argv, `.env`, MCP JSON, agent configuration, or a plaintext file.
 
-Developer integrations use one separately established, human-owned
-organization workspace and HMAC credentials. See the
+Developer integrations use one separately established, human-owned workspace for an
+individual or organization and separate HMAC credentials. See the
 [Developer Access guide](https://docs.spritz.finance/guides/developer-access);
 never substitute a Developer credential for the End User account grant.
 

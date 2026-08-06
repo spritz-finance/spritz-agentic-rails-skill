@@ -18,7 +18,7 @@
 - Never request, display, log, paste, or repeat a raw key.
 - Never put a key in argv, chat, source control, project files, `.env`, MCP JSON,
   agent settings, or a plaintext file.
-- Never give this End User tool surface an organization-level Developer HMAC
+- Never give this End User tool surface a Developer HMAC
   credential. The Developer workspace-agent path is separate and fail-closed.
 - On suspected exposure, stop and ask the account owner to revoke or rotate the
   key at `https://app.spritz.finance/api-keys`.

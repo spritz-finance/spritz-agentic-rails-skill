@@ -1,4 +1,4 @@
 interface:
   display_name: "Spritz Fiat Rails"
-  short_description: "Human-approved End User fiat-rail workflows"
+  short_description: "Human-approved End User account tools"
   default_prompt: "Use $spritz-fiat-rails to prepare a human-approved off-ramp from my Spritz account."

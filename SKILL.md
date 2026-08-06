@@ -1,6 +1,6 @@
 ---
 name: spritz-fiat-rails
-description: Use human-approved Spritz End User fiat rails through scoped MCP tools for bank destinations, off-ramp quotes, transaction preparation, and status checks. Use when an AI agent needs crypto-to-fiat payment capabilities while preserving account-principal, credential, confirmation, and environment boundaries.
+description: Use human-approved Spritz End User account tools for bank destinations, off-ramp quotes, transaction preparation, and status checks. Use when an AI agent needs crypto-to-fiat payment capabilities while preserving account-principal, credential, confirmation, and environment boundaries.
 ---
 
 # Spritz Fiat Rails
@@ -15,9 +15,10 @@ the affected account to approve device access. Never create the account,
 complete identity verification, approve a device grant, or request a raw key
 for the user.
 
-Developer integrations are a separate organization principal. A person acting
-for the responsible business establishes one Developer workspace, accepts the
-current terms, and receives HMAC credentials for approved development use.
+Developer integrations use a separate principal for an individual or organization.
+The individual, or a person authorized for the organization, establishes one Developer
+workspace, accepts the current terms, and receives HMAC credentials for approved
+development use.
 Never give that credential to this End User tool surface or substitute an End
 User credential for a Developer workspace.
 

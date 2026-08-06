@@ -50,8 +50,8 @@ arbitrary credential commands, or legacy plaintext key files. Secret-managed
 CI may explicitly inject an End User `SPRITZ_API_KEY`. Do not place a key in
 argv or agent configuration.
 
-Developer integrations instead start with one human-owned organization
-workspace in the
+Developer integrations instead start with one human-owned workspace for an individual
+or organization in the
 [Developer Console](https://console.spritz.finance/register) and use the HMAC
 credential issued for that approved environment. That is outside this End User
 tool contract; do not retry with a substituted credential.
