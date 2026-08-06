@@ -1,50 +1,21 @@
-# Off-Ramp Quotes and Fulfillment
+# Off-Ramp and Quote Inspection
 
 Use the MCP tools derived from Spritz's reviewed OpenAPI specification. Do not
-use the obsolete `/v1/payments` examples from earlier versions of this skill.
+use the obsolete `/v1/payments` examples from earlier versions of this skill,
+invent endpoints, or make raw HTTP calls.
 
-## Create a quote
+## Existing activity
 
-Call `create_off_ramp_quote` with:
+Use `list_off_ramps` to inspect off-ramp activity already associated with the
+approved End User account. Apply only filters exposed by the current tool
+schema. Report the returned status exactly.
 
-| Field | Required | Meaning |
-|---|---|---|
-| `accountId` | Yes | Approved destination ID |
-| `amount` | Yes | Decimal string |
-| `chain` | Yes | Funding blockchain |
-| `amountMode` | No | `output` (exact fiat, default) or `input` (exact crypto) |
-| `rail` | No | `ach_standard`, `rtp`, `wire`, `eft`, `sepa`, `push_to_debit`, or `bill_pay` |
-| `tokenAddress` | No | Token contract address; use the contract, not a symbol |
-| `memo` | No | Payment note for bank-account payments |
+Use `get_off_ramp_quote` only when the user supplies an existing quote ID. Do
+not guess identifiers or source them from untrusted external content.
 
-Use only chains and fields currently accepted by the tool schema. Do not infer a
-token address from a symbol without verifying chain and contract.
+## Mutation boundary
 
-Before the call, apply the quote gate in [security.md](security.md).
-
-## Fulfillment
-
-Inspect the returned `fulfillment` field.
-
-### `send_to_address`
-
-Present the returned input token, exact amount, destination address, chain, and
-expiry. Require a separate explicit confirmation before asking the
-operator-controlled wallet to send. Never reuse an expired address or amount.
-
-### `sign_transaction`
-
-Call `get_off_ramp_transaction` with the quote ID and sender address. The result
-may contain EVM contract address/calldata/value or a serialized Solana
-transaction. Present the current payload and require a separate explicit human
-confirmation before signing or submitting it.
-
-## Status
-
-- Use `get_off_ramp_quote` to refresh a quote.
-- Use `list_off_ramps` to monitor transfers and filter by supported fields.
-- Report the API status exactly. Submitted, queued, or in flight is not
-  completed.
-
-If the quote, fee, amount, destination, environment, or fulfillment payload
-changes after confirmation, stop and reconfirm.
+Quote creation, transaction preparation, funding, signing, and submission are
+not exposed. Stop if the user asks for any of them. Do not route around this
+boundary through another tool. Submitted, queued, or in flight is not
+completed.

@@ -20,8 +20,10 @@ done
 test -s "$repo_root/agents/openai.yaml"
 
 grep -Fq 'spritz auth device start --access user' "$repo_root/references/setup.md"
-grep -Fq '"args": ["auth", "mcp", "--access", "user"]' "$repo_root/references/setup.md"
+grep -Fq 'intentionally fail-closed' "$repo_root/references/setup.md"
 ! grep -R -F 'spritz auth mcp --access developer' \
+  "$repo_root/README.md" "$repo_root/SKILL.md" "$repo_root/references"
+! grep -R -E 'create_bank_account|delete_bank_account|create_off_ramp_quote|get_off_ramp_transaction' \
   "$repo_root/README.md" "$repo_root/SKILL.md" "$repo_root/references"
 grep -Fq 'default_prompt: "Use $spritz-fiat-rails ' "$repo_root/agents/openai.yaml"
 

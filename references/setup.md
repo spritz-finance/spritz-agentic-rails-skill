@@ -28,27 +28,16 @@ spritz auth device start --access user
 spritz auth device complete
 ```
 
-Do not run the broker as a one-time setup command; it is a long-lived stdio
-server and appears to wait when no MCP client is attached. Configure the MCP
-client to launch it, for example:
+The current CLI broker is intentionally fail-closed. It does not pass a
+keychain credential to a package resolved through an ambient Node/npm runtime,
+because that is not a credential-security boundary against same-user local
+code. Device authorization does not make the MCP tools available in this
+release.
 
-```json
-{
-  "mcpServers": {
-    "spritz": {
-      "command": "spritz",
-      "args": ["auth", "mcp", "--access", "user"]
-    }
-  }
-}
-```
-
-The CLI broker starts only the reviewed MCP server and does not accept an
-arbitrary child command. It reads the credential from the system keychain and
-injects it only into the child process. The MCP server does not read `.env`,
-arbitrary credential commands, or legacy plaintext key files. Secret-managed
-CI may explicitly inject an End User `SPRITZ_API_KEY`. Do not place a key in
-argv or agent configuration.
+Do not ask the account owner to paste a key, add it to agent configuration, or
+launch a mutable package with a Production credential. Wait for Spritz to ship
+an integrity-verifiable packaged broker. Use this skill only when an operator
+has already provided a compatible reviewed connection.
 
 Developer integrations instead start with one human-owned workspace for an individual
 or organization in the
@@ -58,7 +47,6 @@ tool contract; do not retry with a substituted credential.
 
 ## Verify without exposing secrets
 
-Never print, echo, or ask the agent to repeat a key. Confirm that the account
-owner approved the intended environment and scopes before enabling mutations.
-The broker accepts only the exact official API origins
-`https://platform.spritz.finance` and `https://sandbox.spritz.finance`.
+Never print, echo, or ask the agent to repeat a key. Confirm the account owner,
+principal, environment, and scopes before reading account data. The current
+reviewed MCP surface is GET-only and must not be treated as payment authority.
