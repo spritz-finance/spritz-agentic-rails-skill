@@ -1,6 +1,6 @@
 ---
 name: spritz-fiat-rails
-description: Use human-approved Spritz fiat rails through scoped MCP tools for bank destinations, off-ramp quotes, transaction preparation, and status checks. Use when an AI agent needs crypto-to-fiat payment capabilities while preserving Developer Access, credential, confirmation, and environment boundaries.
+description: Use human-approved Spritz End User fiat rails through scoped MCP tools for bank destinations, off-ramp quotes, transaction preparation, and status checks. Use when an AI agent needs crypto-to-fiat payment capabilities while preserving account-principal, credential, confirmation, and environment boundaries.
 ---
 
 # Spritz Fiat Rails
@@ -10,24 +10,19 @@ HTTP requests when the MCP server is available.
 
 ## Establish the authority boundary
 
-Require a human workspace administrator to enroll the legal entity and approve
-device access. Never accept Developer Terms, complete KYC/KYB, request a raw
-key, or create/own a Production credential for the user.
+These tools act on an individual Spritz End User account. Require the owner of
+the affected account to approve device access. Never create the account,
+complete identity verification, approve a device grant, or request a raw key
+for the user.
 
-Use the vocabulary exactly:
-
-- **Developer Access** — pre-production access path, not a pricing tier or
-  commercial deal.
-- **Sandbox** — simulated funds after a human accepts Developer Terms.
-- **Live Test** — real money within approved limits after preliminary business
-  verification and compliance approval.
-- **Production** — separate commercial service for real money after full
-  business verification and executed commercial agreements.
+Developer workspace access is a separate principal and credential model. It
+uses organization-level HMAC/scoped authorization, not the End User Bearer
+credential used here. `spritz auth mcp --access developer` remains fail-closed
+until a separate workspace-agent tool contract is implemented. Never
+substitute one principal's credential for the other.
 
 Read [references/setup.md](references/setup.md) when tools are not configured or
-the environment is unclear. The current CLI device flow authorizes an existing
-Spritz user account, not a Developer Access workspace. Do not bypass a
-fail-closed Developer Access response.
+the environment is unclear.
 
 ## Execute the workflow
 

@@ -1,16 +1,20 @@
 # Spritz Agentic Fiat Rails Skill
 
-A reusable skill for giving AI agents access to Spritz fiat rails without giving
-the agent legal authority or a raw Production credential.
+A reusable skill for giving AI agents controlled access to an individual
+Spritz **End User account** without exposing a raw credential.
 
 The skill teaches agents to:
 
 - use the reviewed Spritz MCP tools;
-- distinguish pre-production Developer Access from commercial Production;
+- preserve the End User principal and account owner's authority;
 - rely on a human-approved, scoped device grant;
 - keep credentials in the Spritz CLI/system keychain path; and
 - require explicit confirmation at destination, quote, and funding/signing
   boundaries.
+
+This is not a Developer workspace-agent surface. Organization-level Developer
+integrations use separate HMAC/scoped credentials and remain outside this
+skill's tool contract.
 
 ## Install
 
@@ -25,29 +29,24 @@ Install the [`spritz` CLI](https://spritz.finance/install) and the
 
 ## Human setup
 
-A human administrator enrolls the legal entity at
-[console.spritz.finance](https://console.spritz.finance), accepts the Developer
-Terms for Sandbox or requests Live Test, and approves a scoped device grant.
-Production is contracted and credentialed separately. The agent must not
-perform any of those human-only steps.
-
-Local MCP clients should launch through:
+The owner of the affected Spritz account initiates and approves End User device
+access. The agent must not create the account, perform identity verification,
+approve its own grant, or request a raw key.
 
 ```bash
-spritz auth mcp
+spritz auth device start --access user
+spritz auth device complete
+spritz auth mcp --access user
 ```
 
-Do not store a key in argv, `.env`, MCP JSON, agent configuration, or a plaintext
-file.
-
-The current CLI device flow is an existing Spritz user-account flow, not yet a
-Developer Access workspace grant. `spritz auth device start --access developer`
-fails closed until the platform supports it. Do not bypass that control.
+Do not store a key in argv, `.env`, MCP JSON, agent configuration, or a
+plaintext file. `spritz auth mcp --access developer` intentionally fails closed
+until a separately reviewed Developer workspace-agent flow exists.
 
 ## Contents
 
 - `SKILL.md` — core workflow and mandatory boundaries
-- `references/setup.md` — human enrollment and credential broker setup
+- `references/setup.md` — End User approval and credential broker setup
 - `references/security.md` — confirmation and credential rules
 - `references/payments.md` — current quote/fulfillment workflow
 - `references/bank-accounts.md` — current bank-destination fields
@@ -55,7 +54,7 @@ fails closed until the platform supports it. Do not bypass that control.
 ## Validate
 
 ```bash
-python /path/to/skill-creator/scripts/quick_validate.py .
+./scripts/validate.sh
 ```
 
 ## License
