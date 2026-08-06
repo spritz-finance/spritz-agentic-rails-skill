@@ -24,8 +24,9 @@ Clone into the skill directory used by the agent platform, for example:
 git clone https://github.com/spritz-finance/spritz-agentic-rails-skill.git ~/.claude/skills/spritz-fiat-rails
 ```
 
-Install the [`spritz` CLI](https://spritz.finance/install) and the
-[`@spritz-finance/mcp-server`](https://github.com/spritz-finance/spritz-mcp-server).
+Install the [`spritz` CLI](https://spritz.finance/install). Its credential broker
+launches the reviewed, version-pinned Spritz MCP package; do not add a second
+direct MCP installation for local use.
 
 ## Human setup
 
@@ -36,12 +37,16 @@ approve its own grant, or request a raw key.
 ```bash
 spritz auth device start --access user
 spritz auth device complete
-spritz auth mcp --access user
 ```
 
-Do not store a key in argv, `.env`, MCP JSON, agent configuration, or a
-plaintext file. `spritz auth mcp --access developer` intentionally fails closed
-until a separately reviewed Developer workspace-agent flow exists.
+Then configure the MCP client to launch `spritz auth mcp --access user` as its
+long-lived stdio server. Do not run the broker as a one-time setup step. Do not
+store a key in argv, `.env`, MCP JSON, agent configuration, or a plaintext file.
+
+Developer integrations use one separately established, human-owned
+organization workspace and HMAC credentials. See the
+[Developer Access guide](https://docs.spritz.finance/guides/developer-access);
+never substitute a Developer credential for the End User account grant.
 
 ## Contents
 

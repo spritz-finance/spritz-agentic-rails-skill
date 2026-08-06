@@ -15,11 +15,11 @@ the affected account to approve device access. Never create the account,
 complete identity verification, approve a device grant, or request a raw key
 for the user.
 
-Developer workspace access is a separate principal and credential model. It
-uses organization-level HMAC/scoped authorization, not the End User Bearer
-credential used here. `spritz auth mcp --access developer` remains fail-closed
-until a separate workspace-agent tool contract is implemented. Never
-substitute one principal's credential for the other.
+Developer integrations are a separate organization principal. A person acting
+for the responsible business establishes one Developer workspace, accepts the
+current terms, and receives HMAC credentials for approved development use.
+Never give that credential to this End User tool surface or substitute an End
+User credential for a Developer workspace.
 
 Read [references/setup.md](references/setup.md) when tools are not configured or
 the environment is unclear.

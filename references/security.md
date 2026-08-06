@@ -12,9 +12,9 @@
 
 ## Credential rules
 
-- Use `spritz auth mcp --access user` for local MCP processes. It starts only
-  the reviewed End User MCP server and cannot be used as a key-printing command
-  broker.
+- Configure the local MCP client to launch `spritz auth mcp --access user`. It
+  starts only the reviewed End User MCP server and cannot be used as a
+  key-printing command broker.
 - Never request, display, log, paste, or repeat a raw key.
 - Never put a key in argv, chat, source control, project files, `.env`, MCP JSON,
   agent settings, or a plaintext file.

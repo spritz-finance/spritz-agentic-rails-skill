@@ -20,8 +20,9 @@ done
 test -s "$repo_root/agents/openai.yaml"
 
 grep -Fq 'spritz auth device start --access user' "$repo_root/references/setup.md"
-grep -Fq 'spritz auth mcp --access user' "$repo_root/references/setup.md"
-grep -Fq 'spritz auth mcp --access developer' "$repo_root/references/setup.md"
+grep -Fq '"args": ["auth", "mcp", "--access", "user"]' "$repo_root/references/setup.md"
+! grep -R -F 'spritz auth mcp --access developer' \
+  "$repo_root/README.md" "$repo_root/SKILL.md" "$repo_root/references"
 grep -Fq 'default_prompt: "Use $spritz-fiat-rails ' "$repo_root/agents/openai.yaml"
 
 echo "Spritz agentic rails skill validation passed."

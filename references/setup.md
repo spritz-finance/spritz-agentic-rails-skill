@@ -26,10 +26,11 @@ access:
 ```bash
 spritz auth device start --access user
 spritz auth device complete
-spritz auth mcp --access user
 ```
 
-Example MCP client entry:
+Do not run the broker as a one-time setup command; it is a long-lived stdio
+server and appears to wait when no MCP client is attached. Configure the MCP
+client to launch it, for example:
 
 ```json
 {
@@ -49,8 +50,11 @@ arbitrary credential commands, or legacy plaintext key files. Secret-managed
 CI may explicitly inject an End User `SPRITZ_API_KEY`. Do not place a key in
 argv or agent configuration.
 
-`spritz auth mcp --access developer` intentionally fails closed. Do not retry
-with a substituted credential.
+Developer integrations instead start with one human-owned organization
+workspace in the
+[Developer Console](https://console.spritz.finance/register) and use the HMAC
+credential issued for that approved environment. That is outside this End User
+tool contract; do not retry with a substituted credential.
 
 ## Verify without exposing secrets
 
